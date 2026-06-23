@@ -37,6 +37,15 @@ foreach(i RANGE 0 ${EXECUTABLES_COUNT_LOOP})
     add_benchmark(${exe} ${source})
 endforeach()
 
+add_executable(benchmark_sweep bench_sweep.cu)
+target_link_libraries(benchmark_sweep PRIVATE ntt CUDA::cudart)
+set_target_properties(benchmark_sweep PROPERTIES
+    CUDA_SEPARABLE_COMPILATION OFF
+    POSITION_INDEPENDENT_CODE ON
+    CUDA_RUNTIME_LIBRARY Static
+    CUDA_ARCHITECTURES ${CMAKE_CUDA_ARCHITECTURES}
+)
+
 
 
 
