@@ -8,7 +8,6 @@
 
 #include <cstdlib>
 #include <random>
-#include <nvbench/nvbench.cuh>
 #include <cuda_runtime.h>
 #include <thrust/device_vector.h>
 #include <thrust/transform.h>
