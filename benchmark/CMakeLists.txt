@@ -7,9 +7,12 @@ FetchContent_Declare(
   GIT_TAG        2d9eafc7654c1d00ab7a14d5e5bd659f6fea0c69
   GIT_SHALLOW    OFF
   # CUDA 13 removed cudaDeviceProp::clockRate and memoryClockRate.
-  PATCH_COMMAND git apply --check ${CMAKE_CURRENT_SOURCE_DIR}/patches/nvbench-cuda13-device_info.patch
-                && git apply ${CMAKE_CURRENT_SOURCE_DIR}/patches/nvbench-cuda13-device_info.patch
+  PATCH_COMMAND patch -p1 --forward --silent
+                -i ${CMAKE_CURRENT_SOURCE_DIR}/patches/nvbench-cuda13-device_info.patch
+  # Avoid git update checks on re-configure (cached populate may lack .git).
+  UPDATE_DISCONNECTED TRUE
 )
+set(FETCHCONTENT_UPDATES_DISCONNECTED nvbench ON)
 FetchContent_MakeAvailable(nvbench)
 
 set(EXECUTABLES
