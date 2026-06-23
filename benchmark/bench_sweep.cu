@@ -9,9 +9,6 @@
 #include <vector>
 
 #include <cuda_runtime.h>
-#include <thrust/counting_iterator.h>
-#include <thrust/device_vector.h>
-#include <thrust/transform.h>
 
 #include "bench_util.cuh"
 #include "gpuntt/ntt_4step/ntt_4step.cuh"

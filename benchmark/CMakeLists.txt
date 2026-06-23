@@ -39,6 +39,7 @@ endforeach()
 
 add_executable(benchmark_sweep bench_sweep.cu)
 target_link_libraries(benchmark_sweep PRIVATE ntt CUDA::cudart)
+target_include_directories(benchmark_sweep PRIVATE ${CUDAToolkit_INCLUDE_DIRS})
 set_target_properties(benchmark_sweep PROPERTIES
     CUDA_SEPARABLE_COMPILATION OFF
     POSITION_INDEPENDENT_CODE ON
